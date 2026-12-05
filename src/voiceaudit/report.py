@@ -28,7 +28,7 @@ def render(metrics: dict, examples: List[dict], path: str) -> None:
                         f"<td>{_bar(d['recall_incl_review'], c)}</td><td>{d['support']}</td></tr>")
     cmp_rows = []
     for mode in ("lexicon", "ml", "ensemble"):
-        for split in ("held", "adv", "blind"):
+        for split in ("held", "adv", "blind", "blind2"):
             m = metrics["eval"][mode][split]
             cmp_rows.append(
                 f"<tr><td>{mode}</td><td>{split}</td><td>{m['micro']['precision']:.3f}</td>"
@@ -61,7 +61,7 @@ table{{border-collapse:collapse;width:100%;margin:1rem 0}} td,th{{border-bottom:
 <div><b>{th['capacity_vs_100k_per_day']:,.0f}x</b>headroom vs 100,000 calls/day</div>
 <div><b>{th['batch_ms_p99']:.0f} ms</b>p99 batch latency (batch {th['batch_size']})</div>
 <div><b>{metrics['eval']['ensemble']['held']['micro']['f1']:.3f}</b>micro-F1, unseen phrasings</div>
-<div><b>{metrics['eval']['ensemble']['blind']['micro']['f1']:.3f}</b>micro-F1, frozen blind set</div>
+<div><b>{metrics['eval']['ensemble']['blind2']['micro']['f1']:.3f}</b>micro-F1, final frozen blind set</div>
 </div>
 <h2>Per-violation quality (ensemble, held-out phrasings)</h2>
 <table><tr><th>Violation</th><th>Precision</th><th>Recall (auto-flag)</th><th>Recall incl. human-review queue</th><th>Support</th></tr>{''.join(rows)}</table>

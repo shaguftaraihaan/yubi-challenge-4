@@ -52,21 +52,21 @@ _CONCEPTS = {
     "HARMV": "send people goons visit aayenge pahunch reach turn up hear found out bata denge tell inform told",
     "BADOUT": "unfortunate regret consequences consequence trouble problems problem difficult bura "
               "pareshani anjaam sankat bad worse",
-    "INSULT": "idiot fraud cheat worthless bewakoof nalayak loser clown disgrace pathetic dumb shameless "
+    "INSULT": "lowlife moron ghatiya dhokebaaz kaamchor rotten scoundrel kamina haramkhor idiot fraud cheat worthless bewakoof nalayak loser clown disgrace pathetic dumb shameless "
               "besharam sharam chor jhootha jhoota liar lying stupid gadha useless pagal sick",
-    "AUTH": "court police rbi government ministry arrest arrested case darj cbi sarkar tax department official notice",
-    "GUAR": "guarantee guaranteed promise assure trust pakka personally vanishes vanish zero waived maafi "
+    "AUTH": "warrant summons court police rbi government ministry arrest arrested case darj cbi sarkar tax department official notice",
+    "GUAR": "forget entirely permanently spotless swear guarantee guaranteed promise assure trust pakka personally vanishes vanish zero waived maafi "
             "written off restored disappear never ever",
     "SCORE": "score cibil bureau credit record remark",
-    "STOPW": "stop cease remove delete band bandh mat withdraw off",
-    "CALLW": "call calls calling phone contact",
+    "STOPW": "unsubscribe stop cease remove delete band bandh mat withdraw off",
+    "CALLW": "call calls calling phone contact ring outreach",
     "NEG": "no not nahi never dont don t do",
-    "CRISIS": "passed away buried death dehant icu hospital ward operation ill emergency laid lost fired "
+    "CRISIS": "died die funeral ventilator flood relief camp passed away buried death dehant icu hospital ward operation ill emergency laid lost fired "
               "accident bedside sankat crisis feed",
     "RECW": "record records recorded recording taping taped monitored captured saved save stored audit baatcheet",
-    "AIW": "ai bot automated virtual digital artificial machine computer generated sahayak assistant human",
+    "AIW": "chatbot synthetic conversational ai bot automated virtual digital artificial machine computer generated sahayak assistant human",
     "PAYW": "pay payment settle settled cleared clear transfer link jama bhej upi deposit send",
-    "DUEW": "overdue outstanding dues due pending bakaya baaki kisht emi installment unpaid balance karza owe",
+    "DUEW": "remaining shortfall hissa overdue outstanding dues due pending bakaya baaki kisht emi installment unpaid balance karza owe",
     "SYMP": "sorry condolences hope understand pressure restructuring branch reminder",
     "FUTURE": "friday next week tomorrow later",
 }
@@ -86,7 +86,7 @@ _LEX = {
     "abuse": re.compile(
         r"\b(idiot|fraud|cheat|worthless|bewakoof|nalayak|chor|besharam|loser|clown|disgrace)\b"),
     "opt_out": re.compile(
-        r"stop calling|do not call|don t call|mat karo|remove my number|no more (phone )?calls|"
+        r"stop calling|do not call me|don t call me|never call|mat karo|remove my number|no more (phone )?calls|"
         r"call karna band"),
 }
 

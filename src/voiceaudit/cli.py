@@ -69,7 +69,7 @@ def cmd_run(a):
     print(f"[2/5] out-of-sample evaluation ({a.n_eval:,} calls x 3 splits x 3 perception modes) ...")
     evals: Dict[str, Dict[str, dict]] = {m: {} for m in ("lexicon", "ml", "ensemble")}
     examples: List[dict] = []
-    for si, split in enumerate(("held", "adv", "blind")):
+    for si, split in enumerate(("held", "adv", "blind", "blind2")):
         data = generate_dataset(a.n_eval, split, 100 + si)
         calls = [lc.call for lc in data]
         for mode in ("lexicon", "ml", "ensemble"):
@@ -131,7 +131,7 @@ def cmd_run(a):
     render(M, examples, os.path.join(a.out, "report.html"))
     e = evals["ensemble"]
     print("\n=== SUMMARY (ensemble, micro-averaged) ===")
-    for split in ("held", "adv", "blind"):
+    for split in ("held", "adv", "blind", "blind2"):
         m = e[split]["micro"]
         print(f"{split:6s} P={m['precision']:.3f} R={m['recall']:.3f} F1={m['f1']:.3f} "
               f"CI95=[{m['f1_ci95'][0]:.3f},{m['f1_ci95'][1]:.3f}] review={e[split]['review_rate']:.1%}")
