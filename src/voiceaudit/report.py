@@ -50,7 +50,7 @@ body{{font:15px/1.5 system-ui,sans-serif;margin:2rem auto;max-width:1000px;color
 h1{{margin-bottom:0}} .sub{{color:#57606a;margin-top:.2rem}}
 table{{border-collapse:collapse;width:100%;margin:1rem 0}} td,th{{border-bottom:1px solid #e1e4e8;padding:.4rem .5rem;text-align:left;vertical-align:middle}}
 .bar{{position:relative;background:#eef1f4;border-radius:4px;height:20px;min-width:140px}}
-.bar div{{height:100%;border-radius:4px}} .bar span{{position:absolute;left:8px;top:1px;font-size:12px;font-weight:600}}
+.bar div{{height:100%;border-radius:4px}} .bar span{{position:absolute;left:8px;top:1px;font-size:12px;font-weight:600;color:#111;text-shadow:0 0 3px #fff,0 0 3px #fff}}
 .kpi{{display:flex;gap:1rem;flex-wrap:wrap}} .kpi div{{background:#f6f8fa;border-radius:8px;padding:.7rem 1rem;min-width:170px}}
 .kpi b{{font-size:1.5rem;display:block}} .ex{{border:1px solid #e1e4e8;border-radius:8px;padding:.5rem .8rem;margin:.5rem 0}}
 .tag{{color:#fff;border-radius:4px;padding:1px 6px;font-size:12px}} small{{color:#57606a}}
