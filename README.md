@@ -16,6 +16,15 @@ pip install -r requirements.txt && make run
 Produces in `out/`: `report.html` (dashboard – open in a browser), `metrics.json`, `model.joblib`,
 `sample_verdicts.jsonl`. Tests: `make test` (58 tests, ~12 s).
 
+## Interactive web demo (branch `demo`)
+
+```bash
+python -m voiceaudit serve          # then open http://127.0.0.1:8000
+```
+Paste a call (or click a sample), press **Audit call**: every line is tagged, violations are highlighted with evidence,
+uncertain critical cases are marked *human review*. Same code path as the batch pipeline; stdlib server, no extra
+dependencies. Deploy: `Dockerfile.web` (listens on `$PORT`; works on Render/Railway/Fly).
+
 ## Architecture
 
 ```

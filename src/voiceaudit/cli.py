@@ -173,6 +173,11 @@ def cmd_generate(a):
     print(f"wrote {len(data)} calls -> {a.output}")
 
 
+def cmd_serve(a):
+    from .server import serve
+    serve(a.host, a.port)
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(prog="voiceaudit")
     sp = ap.add_subparsers(dest="cmd")
@@ -193,6 +198,10 @@ def main(argv=None):
     g.add_argument("--seed", type=int, default=1)
     g.add_argument("--output", default="out/sample_calls.jsonl")
     g.set_defaults(fn=cmd_generate)
+    s = sp.add_parser("serve", help="interactive web demo")
+    s.add_argument("--host", default=os.environ.get("HOST", "127.0.0.1"))
+    s.add_argument("--port", type=int, default=int(os.environ.get("PORT", "8000")))
+    s.set_defaults(fn=cmd_serve)
     a = ap.parse_args(argv)
     if not getattr(a, "fn", None):
         a = ap.parse_args(["run"])

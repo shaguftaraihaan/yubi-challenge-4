@@ -1,7 +1,7 @@
 PY ?= python3
 export PYTHONPATH := src
 
-.PHONY: run test docker-run demo clean
+.PHONY: run test docker-run demo serve clean
 
 ## one command: train, out-of-sample evaluation, 100k-call throughput run, HTML report (~35 s)
 run:
@@ -19,6 +19,10 @@ docker-run:
 demo:
 	$(PY) -m voiceaudit generate --n 200 --split blind2 --output out/sample_calls.jsonl
 	$(PY) -m voiceaudit audit --input out/sample_calls.jsonl --output out/verdicts.jsonl
+
+## interactive web UI on http://127.0.0.1:8000
+serve:
+	$(PY) -m voiceaudit serve
 
 clean:
 	rm -rf out/* .pytest_cache
