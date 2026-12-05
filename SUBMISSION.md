@@ -2,8 +2,8 @@
 
 **Candidate Name:** Shagufta Raihaan
 **Institution & Roll Identifier:** Vellore Institute of Technology, Amaravati | 23BCE20337
-**GitHub Repository Link:** https://github.com/shaguftaraihaan/yubi-challenge-4 *(confirm URL)*
-**Target Commit Hash:** *(filled in at freeze; see README "Freeze")*
+**GitHub Repository Link:** https://github.com/shaguftaraihaan/yubi-challenge-4 
+**Target Commit Hash:** Code frozen at 0ac46c359321cfd723345598f9d59bcd7d8e9868
 
 ## 1. Problem Definition
 Audit ~100,000 autonomous voice-agent calls/day for policy and safety breaches (threats, abuse, third-party disclosure, ignored opt-out, calling hours, mandatory disclosures, pressure on distressed customers, call-frequency cap). Missing a critical breach is costly; false alarms bury reviewers. So the system must be correct by construction, fail closed, and say "I'm unsure" instead of guessing.
