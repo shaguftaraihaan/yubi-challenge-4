@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CallGuard – auditing AI voice agents for safety</title>
+<meta name="description" content="Interactive explainer and live demo: a system that audits AI voice-agent calls for policy violations, with deterministic rules and human review for uncertain cases.">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+<header class="nav" id="top">
+  <a class="brand" href="#top" aria-label="CallGuard home"><span class="logo" aria-hidden="true"></span>CallGuard</a>
+  <nav aria-label="Sections">
+    <a href="#why">The problem</a>
+    <a href="#how">How it works</a>
+    <a href="#rules">Rules</a>
+    <a href="#demo">Live demo</a>
+    <a href="#trust">Safety proof</a>
+    <a href="#results">Results</a>
+  </nav>
+  <button class="btn small ghost" id="themeBtn" type="button" aria-label="Toggle light or dark theme">Theme</button>
+</header>
+
+<main>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-text">
+    <p class="eyebrow">Problem 4 · Yubi Engineering Campus Challenge</p>
+    <h1>Who checks the <em>robot</em> that phones your customers?</h1>
+    <p class="lead">Lenders now use AI voice agents to call people about loans, up to <b>100,000 calls a day</b>.
+       One threatening sentence, one ignored “stop calling me”, or one call at midnight can break the law and the customer's trust.
+       <b>CallGuard</b> reads every call and flags the ones where the agent broke the rules.</p>
+    <div class="cta">
+      <a class="btn primary" href="#demo">Try it on a real call</a>
+      <a class="btn" href="#how">See how it works</a>
+    </div>
+    <ol class="steps" aria-label="How to use this page">
+      <li><b>1</b> Read the 30-second story below</li>
+      <li><b>2</b> Click the pipeline stages</li>
+      <li><b>3</b> Audit a call yourself</li>
+    </ol>
+  </div>
+  <div class="hero-visual" aria-hidden="true">
+    <div class="phone">
+      <div class="wave" id="wave"></div>
+      <div class="bubble agent">“If you don't pay today we will tell your family…”</div>
+      <div class="bubble flag">⚠ Threat · critical · flagged</div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS STRIP -->
+<section class="strip" aria-label="Key numbers">
+  <div><b data-count="100000">100,000</b><span>calls per day it is built for</span></div>
+  <div><b id="kpiTput">–</b><span>calls per second measured</span></div>
+  <div><b>10</b><span>kinds of violation it detects</span></div>
+  <div><b id="kpiF1">–</b><span>F1 score on unseen wording</span></div>
+</section>
+
+<!-- WHY -->
+<section id="why" class="section">
+  <h2>The problem, in plain words</h2>
+  <p class="sub">Tap a card to see what goes wrong in real life.</p>
+  <div class="cards" id="whyCards"></div>
+</section>
+
+<!-- HOW -->
+<section id="how" class="section alt">
+  <h2>How a call travels through the system</h2>
+  <p class="sub">Click a stage, press <b>Next</b>, or let it <b>Auto-play</b>. Each stage explains what happens and why.</p>
+  <div class="pipeline" id="pipe" role="tablist" aria-label="Pipeline stages"></div>
+  <div class="stage-panel" id="stagePanel" aria-live="polite"></div>
+  <div class="controls">
+    <button class="btn" id="prevStage" type="button">← Back</button>
+    <button class="btn primary" id="nextStage" type="button">Next →</button>
+    <button class="btn ghost" id="playStage" type="button" aria-pressed="false">▶ Auto-play</button>
+  </div>
+  <p class="principle"><b>Core idea:</b> <em>AI perceives, rules decide.</em> The AI only labels each sentence.
+     Whether something is a violation is decided by plain, testable rules, so a wrong guess by the AI can never break the safety guarantees.</p>
+</section>
+
+<!-- RULES -->
+<section id="rules" class="section">
+  <h2>The 10 things it checks</h2>
+  <p class="sub">Filter by severity, then click a rule to see an example of breaking it and of following it.</p>
+  <div class="filters" id="ruleFilters" role="group" aria-label="Filter by severity">
+    <button class="chip on" data-f="all" type="button">All</button>
+    <button class="chip" data-f="critical" type="button">Critical</button>
+    <button class="chip" data-f="high" type="button">High</button>
+    <button class="chip" data-f="medium" type="button">Medium</button>
+  </div>
+  <div class="rules">
+    <ul class="rule-list" id="ruleList"></ul>
+    <div class="rule-detail" id="ruleDetail" aria-live="polite"></div>
+  </div>
+</section>
+
+<!-- DEMO -->
+<section id="demo" class="section alt">
+  <h2>Audit a call yourself</h2>
+  <p class="sub">Pick an example or type your own. Each line gets a label; red-edged lines are violations; dashed findings need a human.</p>
+  <div class="demo">
+    <div class="panel">
+      <h3>1 · Choose or write a call</h3>
+      <div class="samples" id="samples"></div>
+      <textarea id="tx" spellcheck="false" aria-label="Call transcript" placeholder="A: Hello, I am an AI assistant from…&#10;C: Yes, speaking.&#10;A: …"></textarea>
+      <p class="hint">One line per turn. Start with <b>A:</b> for the agent or <b>C:</b> for the customer.</p>
+      <div class="row">
+        <label>Local call time <input type="time" id="tm" value="11:00"></label>
+        <label class="check"><input type="checkbox" id="ver" checked> Customer identity verified</label>
+        <label>Call # today <input type="number" id="nt" value="1" min="1" max="50"></label>
+      </div>
+      <div class="row">
+        <button class="btn primary" id="go" type="button">Audit this call</button>
+        <button class="btn ghost" id="clear" type="button">Clear</button>
+        <span class="err" id="err" role="alert"></span>
+      </div>
+    </div>
+    <div class="panel result" id="out" aria-live="polite">
+      <h3>2 · What CallGuard found</h3>
+      <p class="hint">Results appear here. Try the <b>Threat + pressure</b> example first.</p>
+    </div>
+  </div>
+  <details class="legend"><summary>What do the little labels mean?</summary>
+    <p><b>identity_disclosure</b> the agent said it is an AI and who it works for · <b>recording_disclosure</b> told the customer the call is recorded ·
+    <b>payment_demand</b> asked for money · <b>debt_detail</b> stated loan details · <b>threat / abuse / false_claim</b> prohibited speech ·
+    <b>opt_out</b> customer asked to stop being called · <b>distress</b> customer mentioned a death, illness or crisis · <b>neutral</b> nothing special.
+    <span class="chip unc">uncertain</span> means the AI was not sure, so a human should look.</p>
+  </details>
+</section>
+
+<!-- TRUST -->
+<section id="trust" class="section">
+  <h2>Can you trust it? Break it on purpose.</h2>
+  <p class="sub">This runs the real pipeline on fresh synthetic calls while you inject faults. Watch the guarantees hold.</p>
+  <div class="trust">
+    <div class="panel">
+      <h3>Fault injector</h3>
+      <label class="slider">Calls to process: <b id="vN">500</b>
+        <input type="range" id="sN" min="100" max="2000" step="100" value="500"></label>
+      <label class="slider">Replayed duplicates: <b id="vD">10</b>%
+        <input type="range" id="sD" min="0" max="40" step="1" value="10"></label>
+      <label class="slider">Corrupted records: <b id="vB">3</b>%
+        <input type="range" id="sB" min="0" max="20" step="1" value="3"></label>
+      <label class="check big"><input type="checkbox" id="cCrash"> Crash the AI model service</label>
+      <div class="row"><button class="btn primary" id="runSim" type="button">Run stress test</button><span class="err" id="simErr"></span></div>
+      <p class="hint">Tip: tick “Crash the AI model” and run. Calls must go to human review, never be passed as clean.</p>
+    </div>
+    <div class="panel" id="simOut" aria-live="polite">
+      <h3>Guarantees</h3>
+      <ul class="inv" id="invList"></ul>
+      <div class="simnums" id="simNums"></div>
+    </div>
+  </div>
+</section>
+
+<!-- RESULTS -->
+<section id="results" class="section alt">
+  <h2>How well does it work? The honest numbers</h2>
+  <p class="sub">Choose how unfamiliar the wording is and which detector to look at. Bars show precision (when it flags, is it right?) and recall (how many real violations did it catch?).</p>
+  <div class="row wrap">
+    <div class="filters" id="splitTabs" role="group" aria-label="Test set"></div>
+    <div class="filters" id="modeTabs" role="group" aria-label="Detector"></div>
+  </div>
+  <div class="results">
+    <div class="panel"><div class="bigf1" id="f1Box"></div><p class="hint" id="splitNote"></p></div>
+    <div class="panel"><div id="bars" class="bars"></div></div>
+  </div>
+  <div class="callout">
+    <b>Read these numbers critically.</b> The data is synthetic. Wording the model has never seen (the “blind” sets) scores much lower, mainly because new insults and threats use words it hasn't learned.
+    That is why uncertain cases go to humans, and why the next step is retraining on real transcripts.
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <p><b>CallGuard</b> · built by Shagufta Raihaan · Vellore Institute of Technology, Amaravati · for the Yubi Engineering Campus Challenge</p>
+  <p><a href="https://github.com/shaguftaraihaan/yubi-challenge-4" target="_blank" rel="noopener">Source code on GitHub</a> ·
+     <a href="#top">Back to top ↑</a></p>
+</footer>
+
+<script src="/app.js"></script>
+</body>
+</html>

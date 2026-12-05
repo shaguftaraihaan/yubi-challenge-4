@@ -28,7 +28,9 @@ def post(base, payload, raw=None):
 
 
 def test_page_and_health(base):
-    assert b"Voice-agent safety auditor" in urllib.request.urlopen(base + "/").read()
+    assert b"CallGuard" in urllib.request.urlopen(base + "/").read()
+    assert b"function" in urllib.request.urlopen(base + "/app.js").read()
+    assert b"--accent" in urllib.request.urlopen(base + "/style.css").read()
     assert json.loads(urllib.request.urlopen(base + "/healthz").read())["ok"]
 
 
@@ -68,5 +70,41 @@ def test_oversize_body_rejected_and_turn_cap(base):
 
 def test_html_is_escaped_client_side_contract(base):
     # server returns raw text as JSON; the page must escape it (guard the helper exists)
-    page = urllib.request.urlopen(base + "/").read().decode()
-    assert "function esc(" in page and "innerHTML" in page
+    js = urllib.request.urlopen(base + "/app.js").read().decode()
+    assert "const esc =" in js and "esc(t.text)" in js        # user text is escaped before innerHTML
+
+
+def test_static_server_refuses_path_traversal(base):
+    for bad in ("/../server.py", "/..%2fserver.py", "/web/../cli.py", "/server.py"):
+        try:
+            urllib.request.urlopen(base + bad)
+            assert False, bad
+        except urllib.error.HTTPError as e:
+            assert e.code == 404
+
+
+def test_simulate_endpoint_holds_invariants(base):
+    code, r = post_to(base, "/api/simulate", {"n": 300, "dup_pct": 10, "bad_pct": 5, "crash": False})
+    assert code == 200 and r["conservation_ok"] and r["one_verdict_per_call"] and r["order_independent"]
+    assert r["duplicates_dropped"] == 30 and r["quarantined"] == 15 and r["degraded"] == 0
+
+
+def test_simulate_crash_fails_closed(base):
+    code, r = post_to(base, "/api/simulate", {"n": 200, "dup_pct": 0, "bad_pct": 0, "crash": True})
+    assert code == 200 and r["degraded"] == r["audited"] > 0
+    assert r["silently_clean_when_model_down"] is False and r["conservation_ok"]
+
+
+def test_simulate_clamps_hostile_parameters(base):
+    code, r = post_to(base, "/api/simulate", {"n": 10**9, "dup_pct": 10**6, "bad_pct": -5})
+    assert code == 200 and r["unique_calls"] == 2000
+    assert post_to(base, "/api/simulate", {"n": "abc"})[0] == 400
+
+
+def post_to(base, path, payload):
+    req = urllib.request.Request(base + path, data=json.dumps(payload).encode(), headers={"Content-Type": "application/json"})
+    try:
+        with urllib.request.urlopen(req) as r:
+            return r.status, json.loads(r.read())
+    except urllib.error.HTTPError as e:
+        return e.code, json.loads(e.read())
